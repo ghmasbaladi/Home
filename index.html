@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مطعم غماس بلدي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --red:#c0272d;
+  --red-dark:#8b1a1e;
+  --red-deep:#5c0f12;
+  --cream:#f5e9d0;
+  --cream2:#ede0c4;
+  --sand:#d4b896;
+  --tan:#b8924a;
+  --gold:#c8900a;
+  --dark:#1c0a05;
+  --dark2:#2e1108;
+  --white:#fff8f0;
+  --text:#1c0a05;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);direction:rtl;overflow-x:hidden;}
+::-webkit-scrollbar{width:7px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:4px;}
+
+/* ══ NAVBAR ══ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 1.2rem;transition:all .4s;}
+.navbar.scrolled{background:rgba(28,10,5,.97);backdrop-filter:blur(12px);box-shadow:0 2px 28px rgba(0,0,0,.5);border-bottom:2px solid var(--red);}
+.nav-logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;}
+.nav-logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--red);outline:2px solid var(--gold);background:var(--dark2);}
+.nav-logo-text{font-family:'Amiri',serif;font-size:1.5rem;color:var(--white);font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.nav-links{display:flex;gap:.2rem;list-style:none;}
+.nav-links a{color:rgba(255,248,240,.85);text-decoration:none;font-weight:600;padding:.4rem .75rem;border-radius:6px;transition:.2s;font-size:.83rem;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:2px;right:50%;left:50%;height:2px;background:var(--red);transition:.25s;border-radius:2px;}
+.nav-links a:hover{color:var(--red);}
+.nav-links a:hover::after{right:8px;left:8px;}
+.nav-cta{background:var(--red)!important;color:var(--white)!important;padding:.4rem 1rem!important;border-radius:30px!important;box-shadow:0 0 12px rgba(192,39,45,.5);}
+.nav-cta::after{display:none!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:26px;height:2px;background:var(--white);border-radius:2px;transition:.3s;}
+.mobile-menu{display:none;position:fixed;inset:64px 0 0 0;background:rgba(28,10,5,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--white);text-decoration:none;font-size:1.4rem;font-weight:700;}
+.mobile-menu a:hover{color:var(--red);}
+@media(max-width:700px){.nav-links{display:none;}.hamburger{display:flex;}}
+
+/* ══ TATREEZ DIVIDER ══ */
+.tatreez-divider{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0px,var(--red) 10px,var(--white) 10px,var(--white) 14px,var(--red-dark) 14px,var(--red-dark) 24px,var(--gold) 24px,var(--gold) 28px,var(--red-dark) 28px,var(--red-dark) 38px,var(--white) 38px,var(--white) 42px,var(--red) 42px,var(--red) 52px);}
+
+/* ══ HERO ══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--dark);overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(192,39,45,.25) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(200,144,10,.15) 0%,transparent 60%),linear-gradient(160deg,#1c0a05,#2e1108,#180804);}
+.hero-tatreez{position:absolute;inset:0;opacity:.1;background-image:repeating-linear-gradient(90deg,var(--red) 0px,var(--red) 2px,transparent 2px,transparent 20px),repeating-linear-gradient(0deg,var(--red) 0px,var(--red) 2px,transparent 2px,transparent 20px);animation:tatreez-shift 22s linear infinite;}
+@keyframes tatreez-shift{0%{background-position:0 0,0 0;}100%{background-position:200px 0,0 200px;}}
+.hero-diamond{position:absolute;border:2px solid rgba(192,39,45,.3);transform:rotate(45deg);animation:diamond-pulse 5s ease-in-out infinite;}
+.hero-diamond:nth-child(1){width:100px;height:100px;top:12%;right:7%;}
+.hero-diamond:nth-child(2){width:70px;height:70px;bottom:18%;left:6%;animation-delay:1.8s;border-color:rgba(200,144,10,.3);}
+.hero-diamond:nth-child(3){width:55px;height:55px;top:22%;left:9%;animation-delay:3.2s;}
+@keyframes diamond-pulse{0%,100%{opacity:.2;transform:rotate(45deg) scale(1);}50%{opacity:.55;transform:rotate(45deg) scale(1.1);}}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(192,39,45,.18);top:50%;left:50%;transform:translate(-50%,-50%);animation:ring-pulse 8s infinite;}
+.hero-ring:nth-child(4){width:260px;height:260px;}
+.hero-ring:nth-child(5){width:420px;height:420px;animation-delay:2.5s;border-color:rgba(200,144,10,.13);}
+.hero-ring:nth-child(6){width:580px;height:580px;animation-delay:5s;}
+@keyframes ring-pulse{0%,100%{opacity:.12;transform:translate(-50%,-50%) scale(1);}50%{opacity:.38;transform:translate(-50%,-50%) scale(1.04);}}
+.hero-content{position:relative;z-index:2;text-align:center;padding:1.5rem;animation:fadeUp 1.3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(192,39,45,.15);border:1px solid rgba(192,39,45,.5);color:var(--cream);padding:.35rem 1.1rem;border-radius:30px;margin-bottom:1.2rem;font-size:.75rem;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.hero-logo-wrap{width:120px;height:120px;margin:0 auto 1.2rem;border-radius:50%;border:4px solid var(--dark2);outline:3px solid var(--red);box-shadow:0 0 30px rgba(192,39,45,.5),0 0 60px rgba(192,39,45,.2);overflow:hidden;background:var(--dark2);animation:logo-glow 3s ease-in-out infinite;}
+@keyframes logo-glow{0%,100%{box-shadow:0 0 20px rgba(192,39,45,.4),0 0 50px rgba(192,39,45,.15);}50%{box-shadow:0 0 40px rgba(192,39,45,.7),0 0 80px rgba(192,39,45,.3);}}
+.hero-logo-wrap img{width:100%;height:100%;object-fit:cover;}
+.hero-title{font-family:'Amiri',serif;font-size:clamp(2.5rem,11vw,5rem);color:var(--white);text-shadow:0 4px 30px rgba(0,0,0,.8),0 0 20px rgba(192,39,45,.3);line-height:1.1;margin-bottom:.5rem;}
+.hero-title span{color:var(--red);text-shadow:0 0 22px rgba(192,39,45,.7);}
+.hero-sub{font-family:'Amiri',serif;font-size:clamp(1.1rem,4vw,1.7rem);color:var(--sand);margin-bottom:.6rem;font-style:italic;}
+.hero-tagline{color:rgba(255,248,240,.6);max-width:480px;margin:.5rem auto 1.8rem;line-height:1.8;font-size:.88rem;}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--red);color:var(--white);padding:.75rem 1.5rem;border-radius:50px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:.25s;box-shadow:0 4px 22px rgba(192,39,45,.5);font-size:.9rem;border:1px solid rgba(255,255,255,.15);}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-3px);box-shadow:0 8px 30px rgba(192,39,45,.6);}
+.btn-outline{background:transparent;border:2px solid rgba(255,248,240,.4);color:var(--white);padding:.75rem 1.5rem;border-radius:50px;font-weight:600;text-decoration:none;transition:.25s;font-size:.9rem;}
+.btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.3rem;animation:bounce 2.2s ease-in-out infinite;}
+.hero-scroll span{color:rgba(255,248,240,.4);font-size:.65rem;font-weight:600;}
+.hero-scroll-arrow{width:22px;height:22px;border-right:2px solid rgba(192,39,45,.6);border-bottom:2px solid rgba(192,39,45,.6);transform:rotate(45deg);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+/* floating ornaments */
+.hero-orn{position:absolute;pointer-events:none;color:rgba(192,39,45,.15);font-family:'Amiri',serif;animation:float-orn 9s ease-in-out infinite;user-select:none;}
+@keyframes float-orn{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-18px) rotate(6deg);}}
+
+/* ══ SECTIONS ══ */
+.section{padding:4.5rem 0;}
+.container{max-width:900px;margin:0 auto;padding:0 1.2rem;}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;color:var(--red);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:.8rem;}
+.section-label::before,.section-label::after{content:'◆';font-size:.5rem;}
+.section-title{font-family:'Amiri',serif;font-size:clamp(2rem,7vw,2.8rem);color:var(--dark);margin-bottom:.8rem;line-height:1.2;}
+.section-title span{color:var(--red);}
+.divider{width:80px;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red));border-radius:2px;margin:1rem 0;position:relative;}
+.divider::before,.divider::after{content:'◆';position:absolute;top:50%;transform:translateY(-50%);color:var(--red);font-size:.6rem;}
+.divider::before{right:-16px;}
+.divider::after{left:-16px;}
+
+/* ══ ABOUT ══ */
+.about{background:var(--dark2);position:relative;overflow:hidden;}
+.about::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(192,39,45,.06) 0,rgba(192,39,45,.06) 1px,transparent 1px,transparent 22px),repeating-linear-gradient(0deg,rgba(192,39,45,.06) 0,rgba(192,39,45,.06) 1px,transparent 1px,transparent 22px);pointer-events:none;}
+.about-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:center;}
+.about-emblem{width:200px;height:200px;margin:0 auto;border-radius:50%;overflow:hidden;border:6px solid var(--dark);outline:3px solid var(--red);box-shadow:0 0 40px rgba(192,39,45,.4);}
+.about-emblem img{width:100%;height:100%;object-fit:cover;}
+.about .section-label{color:var(--sand);}
+.about .section-label::before,.about .section-label::after{color:var(--red);}
+.about .section-title,.about p{color:var(--white);}
+.about p{color:rgba(255,248,240,.7);font-size:.9rem;line-height:1.8;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;}
+.stat-card{background:rgba(255,255,255,.05);border:1px solid rgba(192,39,45,.3);border-radius:14px;padding:1.2rem;text-align:center;position:relative;overflow:hidden;transition:.25s;}
+.stat-card:hover{border-color:var(--red);background:rgba(192,39,45,.1);}
+.stat-number{font-size:1.8rem;color:var(--red);font-weight:700;font-family:'Amiri',serif;}
+.stat-label{color:rgba(255,248,240,.5);font-size:.68rem;margin-top:.2rem;}
+
+/* ══ WHY ══ */
+.why{background:var(--cream2);position:relative;}
+.why::before{content:'';position:absolute;inset:0;opacity:.4;background-image:repeating-linear-gradient(90deg,rgba(192,39,45,.1) 0,rgba(192,39,45,.1) 1px,transparent 1px,transparent 16px),repeating-linear-gradient(0deg,rgba(192,39,45,.1) 0,rgba(192,39,45,.1) 1px,transparent 1px,transparent 16px);pointer-events:none;}
+.features-grid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2rem;}
+.feature-card{background:var(--white);border-radius:18px;padding:1.5rem;display:flex;align-items:flex-start;gap:1rem;border:1px solid rgba(192,39,45,.12);transition:.25s;position:relative;overflow:hidden;}
+.feature-card::after{content:'';position:absolute;top:0;right:0;width:4px;height:0;background:var(--red);border-radius:0 18px 18px 0;transition:.3s;}
+.feature-card:hover{transform:translateX(-4px);box-shadow:4px 4px 20px rgba(192,39,45,.12);}
+.feature-card:hover::after{height:100%;}
+.feature-icon{width:54px;height:54px;min-width:54px;background:rgba(192,39,45,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;border:2px solid rgba(192,39,45,.15);}
+.feature-title{font-weight:700;font-size:1rem;margin-bottom:.3rem;color:var(--dark);}
+.feature-text{font-size:.82rem;color:var(--text);opacity:.7;line-height:1.5;}
+
+/* ══ MENU SECTION ══ */
+.menu-section{background:var(--dark);position:relative;overflow:hidden;}
+.menu-section::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(192,39,45,.05) 0,rgba(192,39,45,.05) 1px,transparent 1px,transparent 14px),repeating-linear-gradient(-45deg,rgba(192,39,45,.05) 0,rgba(192,39,45,.05) 1px,transparent 1px,transparent 14px);pointer-events:none;}
+.menu-corner{position:absolute;width:55px;height:55px;border:2px solid rgba(192,39,45,.3);}
+.menu-corner-tl{top:1.5rem;right:1.5rem;border-bottom:none;border-left:none;}
+.menu-corner-br{bottom:1.5rem;left:1.5rem;border-top:none;border-right:none;}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem;}
+.tab-btn{background:rgba(255,255,255,.07);border:1px solid rgba(192,39,45,.25);color:rgba(255,248,240,.75);padding:.45rem 1rem;border-radius:30px;cursor:pointer;font-weight:700;transition:.25s;font-size:.78rem;font-family:'Cairo',sans-serif;position:relative;overflow:hidden;}
+.tab-btn::before{content:'';position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right;transition:.25s;z-index:-1;border-radius:30px;}
+.tab-btn.active,.tab-btn:hover{color:var(--white);border-color:var(--red);}
+.tab-btn.active::before,.tab-btn:hover::before{transform:scaleX(1);}
+.menu-panel{display:none;animation:fadeIn .35s ease;}
+.menu-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.menu-cat-title{font-family:'Amiri',serif;font-size:1.35rem;color:var(--white);border-bottom:1px solid rgba(192,39,45,.35);margin:1.8rem 0 1rem;padding-bottom:.4rem;display:flex;align-items:center;gap:.6rem;}
+.menu-cat-title::before{content:'◆';color:var(--red);font-size:.7rem;}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:.75rem;}
+.menu-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:.9rem 1.1rem;display:flex;justify-content:space-between;align-items:center;transition:.22s;position:relative;overflow:hidden;}
+.menu-item::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--red),var(--gold));transform:scaleY(0);transition:.25s;transform-origin:top;}
+.menu-item:hover{background:rgba(192,39,45,.12);border-color:rgba(192,39,45,.35);transform:translateX(-3px);}
+.menu-item:hover::before{transform:scaleY(1);}
+.menu-item-info{flex:1;}
+.menu-item-name{font-weight:700;color:var(--white);font-size:.9rem;margin-bottom:.15rem;}
+.menu-item-desc{font-size:.72rem;color:rgba(255,248,240,.5);line-height:1.3;}
+.menu-item-price{font-weight:700;color:var(--red);font-size:.95rem;white-space:nowrap;padding-right:.5rem;font-family:'Amiri',serif;}
+.menu-item-price span{font-size:.65rem;color:rgba(255,255,255,.35);}
+.tax-note{text-align:center;margin-top:2rem;color:rgba(255,248,240,.35);font-size:.7rem;border-top:1px solid rgba(192,39,45,.2);padding-top:1rem;}
+
+/* ══ TESTIMONIALS ══ */
+.testimonials{background:var(--cream);position:relative;}
+.testimonials::before{content:'';position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(90deg,rgba(192,39,45,.08) 0,rgba(192,39,45,.08) 1px,transparent 1px,transparent 18px),repeating-linear-gradient(0deg,rgba(192,39,45,.08) 0,rgba(192,39,45,.08) 1px,transparent 1px,transparent 18px);pointer-events:none;}
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:2rem;}
+.testimonial-card{background:var(--white);border-radius:18px;padding:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.07);border-right:4px solid var(--red);position:relative;transition:.25s;}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(192,39,45,.12);}
+.testimonial-card::before{content:'"';font-size:5rem;line-height:1;color:rgba(192,39,45,.08);position:absolute;top:-.5rem;right:1rem;font-family:'Amiri',serif;}
+.stars{color:var(--gold);margin-bottom:.5rem;font-size:.85rem;}
+.testimonial-text{font-size:.85rem;line-height:1.6;margin-bottom:1rem;color:var(--text);opacity:.8;}
+.testimonial-author{font-weight:700;font-size:.85rem;color:var(--red);}
+
+/* ══ CONTACT ══ */
+.contact{background:var(--dark2);position:relative;overflow:hidden;}
+.contact::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(192,39,45,.06) 0,rgba(192,39,45,.06) 1px,transparent 1px,transparent 22px),repeating-linear-gradient(0deg,rgba(192,39,45,.06) 0,rgba(192,39,45,.06) 1px,transparent 1px,transparent 22px);pointer-events:none;}
+.contact .section-title{color:var(--white);}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start;}
+.contact p{color:rgba(255,248,240,.65);font-size:.88rem;line-height:1.7;}
+.contact-items{margin-top:1.5rem;display:flex;flex-direction:column;gap:.8rem;}
+.contact-item{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,.05);border:1px solid rgba(192,39,45,.2);border-radius:14px;padding:.9rem 1rem;text-decoration:none;transition:.2s;}
+.contact-item:hover{background:rgba(192,39,45,.1);border-color:var(--red);}
+.contact-icon{width:44px;height:44px;min-width:44px;background:rgba(192,39,45,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.contact-item-label{font-size:.65rem;color:rgba(255,248,240,.45);}
+.contact-item-value{color:var(--white);font-weight:600;font-size:.85rem;}
+.map-container{border-radius:16px;overflow:hidden;height:250px;border:2px solid rgba(192,39,45,.3);box-shadow:0 0 30px rgba(192,39,45,.2);}
+.map-container iframe{width:100%;height:100%;border:0;}
+.social-links{display:flex;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap;}
+.social-btn{background:rgba(255,255,255,.07);padding:.45rem 1rem;border-radius:30px;color:var(--white);text-decoration:none;font-weight:600;transition:.2s;display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;border:1px solid rgba(192,39,45,.25);}
+.social-btn:hover{background:var(--red);color:var(--white);transform:translateY(-2px);border-color:var(--red);}
+
+/* ══ FOOTER ══ */
+footer{background:#0d0300;text-align:center;padding:2rem 1rem;border-top:3px solid var(--red);}
+.footer-logo{font-family:'Amiri',serif;font-size:2rem;color:var(--white);margin-bottom:.4rem;}
+.footer-tagline{color:rgba(255,248,240,.6);font-size:.82rem;font-style:italic;font-family:'Amiri',serif;margin:.4rem 0;}
+footer p{color:rgba(255,248,240,.4);font-size:.72rem;margin-top:.3rem;}
+
+/* ══ BACK TO TOP ══ */
+.back-top{position:fixed;bottom:1.2rem;left:1.2rem;width:40px;height:40px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);cursor:pointer;border:none;z-index:100;font-size:1.1rem;opacity:0;transition:.3s;box-shadow:0 4px 14px rgba(192,39,45,.5);}
+.back-top.show{opacity:1;pointer-events:auto;}
+.back-top:hover{background:var(--red-dark);transform:translateY(-2px);}
+
+/* ══ REVEAL ══ */
+.reveal{opacity:0;transform:translateY(24px);transition:.65s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ══ RESPONSIVE ══ */
+@media(min-width:600px){.features-grid{grid-template-columns:1fr 1fr;}.menu-grid{grid-template-columns:1fr 1fr;}.testimonials-grid{grid-template-columns:1fr 1fr;}}
+@media(min-width:900px){.about-grid{grid-template-columns:220px 1fr;}.contact-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.hero-title{font-size:2rem;}.hero-sub{font-size:1rem;}.tab-btn{font-size:.72rem;padding:.38rem .75rem;}.section{padding:3rem 0;}.container{padding:0 1rem;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="https://i.postimg.cc/3KPPSppW/458273985-1031455242012637-3045061524404678172-n.jpg" class="nav-logo-img" alt="غماس بلدي"/>
+    <span class="nav-logo-text">غماس بلدي</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">عن المطعم</a></li>
+    <li><a href="#menu">المنيو</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="tel:+96264725557" class="nav-cta">📞 احجز الآن</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">عن المطعم</a>
+  <a href="#menu" onclick="closeMobile()">المنيو</a>
+  <a href="#testimonials" onclick="closeMobile()">آراء العملاء</a>
+  <a href="#contact" onclick="closeMobile()">تواصل معنا</a>
+  <a href="tel:+96264725557" style="color:var(--red)">📞 احجز الآن</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-tatreez"></div>
+  <div class="hero-diamond"></div>
+  <div class="hero-diamond"></div>
+  <div class="hero-diamond"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <span class="hero-orn" style="top:14%;right:5%;font-size:3.5rem;animation-delay:0s;">❖</span>
+  <span class="hero-orn" style="bottom:22%;left:4%;font-size:2.2rem;animation-delay:2.2s;">◆</span>
+  <span class="hero-orn" style="top:58%;right:3%;font-size:1.8rem;animation-delay:4.5s;">◇</span>
+  <span class="hero-orn" style="top:30%;left:3%;font-size:2.8rem;animation-delay:1.2s;color:rgba(200,144,10,.12);">✦</span>
+
+  <div class="hero-content">
+    <div class="hero-badge">🏛️ من السلط جيناكم — مدينة التراث 🏛️</div>
+    <div class="hero-logo-wrap">
+      <img src="https://i.postimg.cc/3KPPSppW/458273985-1031455242012637-3045061524404678172-n.jpg" alt="غماس بلدي"/>
+    </div>
+    <h1 class="hero-title">مطعم <span>غماس</span> بلدي</h1>
+    <p class="hero-sub">أصالة البادية في كل لقمة</p>
+    <p class="hero-tagline">مشاوي حطب وصواني فرن وأكلات بلدية أصيلة<br>من عمق تراث السلط وعبق البادية الأردنية</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">🍽️ تصفّح المنيو</a>
+      <a href="#contact" class="btn-outline">📍 موقعنا</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>اكتشف</span>
+    <div class="hero-scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-emblem">
+          <img src="https://i.postimg.cc/3KPPSppW/458273985-1031455242012637-3045061524404678172-n.jpg" alt="غماس بلدي"/>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">من نحن</div>
+        <h2 class="section-title">طعم <span>البادية</span> الأصيل</h2>
+        <div class="divider"></div>
+        <p>في مطعم غماس بلدي نُحيي تراث مدينة السلط العريقة وعبق البادية الأردنية. نقدّم لكم أشهى الأطباق الشعبية الأصيلة من مشاوي حطب وصواني فرن وأكلات بلدية تُعيدكم إلى زمن الجدات. كل طبق له حكاية، وكل نكهة أصل وتاريخ.</p>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-number">+30</div><div class="stat-label">طبق بلدي أصيل</div></div>
+          <div class="stat-card"><div class="stat-number">⭐ 4.8</div><div class="stat-label">تقييم العملاء</div></div>
+          <div class="stat-card"><div class="stat-number">السلط</div><div class="stat-label">قلب التراث الأردني</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+
+<!-- FEATURES -->
+<section class="section why">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label">لماذا غماس بلدي</div>
+      <h2 class="section-title">ما يجعلنا <span>مختلفين</span></h2>
+      <div class="divider" style="margin:.8rem auto"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon">🔥</div><div><div class="feature-title">مشاوي على الحطب</div><p class="feature-text">نكهة الجمر الأصيلة التي لا تُقلَّد — مشاوي تقليدية على نار حطب حقيقية</p></div></div>
+      <div class="feature-card reveal"><div class="feature-icon">🏺</div><div><div class="feature-title">صواني فرن بلدية</div><p class="feature-text">كفتة وزهرة وفوارغ تُخبز بالطريقة القديمة حتى يفوح عبيرها في كل الأرجاء</p></div></div>
+      <div class="feature-card reveal"><div class="feature-icon">🌿</div><div><div class="feature-title">مكوّنات طازجة يومياً</div><p class="feature-text">من أفضل الأسواق مباشرةً إلى مطبخنا — طعم لا يُعوَّض</p></div></div>
+      <div class="feature-card reveal"><div class="feature-icon">🏛️</div><div><div class="feature-title">أصالة مدينة السلط</div><p class="feature-text">نحمل هوية وتاريخ السلط الأصيلة في كل لقمة نقدّمها لضيوفنا الكرام</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+
+<!-- MENU -->
+<section class="section menu-section" id="menu">
+  <div class="menu-corner menu-corner-tl"></div>
+  <div class="menu-corner menu-corner-br"></div>
+  <div class="container">
+    <div class="menu-header reveal" style="text-align:center;margin-bottom:2rem;">
+      <div class="section-label" style="justify-content:center;">قائمة الطعام</div>
+      <h2 class="section-title" style="color:var(--white);">منيو <span>غماس بلدي</span></h2>
+      <div class="divider" style="margin:.8rem auto"></div>
+    </div>
+
+    <div class="menu-tabs" id="menuTabs">
+      <button class="tab-btn active" data-tab="salads">🥗 المقبلات والسلطات</button>
+      <button class="tab-btn" data-tab="sawani">🏺 الصواني</button>
+      <button class="tab-btn" data-tab="mshawi">🔥 أطباق غماس بلدي</button>
+      <button class="tab-btn" data-tab="sandwiches">🥙 الساندويشات</button>
+    </div>
+
+    <!-- PANEL 1: المقبلات -->
+    <div class="menu-panel active" id="tab-salads">
+      <div class="menu-cat-title">المقبلات والسلطات</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">برغل</div></div><div class="menu-item-price">1.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بقدونسية</div></div><div class="menu-item-price">1.75 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صحن حمص</div></div><div class="menu-item-price">1.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة طحينية</div></div><div class="menu-item-price">2.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">متبل</div></div><div class="menu-item-price">1.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صحن خيار بلبن</div></div><div class="menu-item-price">1.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة حارة</div></div><div class="menu-item-price">1.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة جرجير</div></div><div class="menu-item-price">1.75 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة عربية</div></div><div class="menu-item-price">1.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة غماس</div><div class="menu-item-desc">التوقيع المميز لمطعمنا</div></div><div class="menu-item-price">2.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة فلاحية</div></div><div class="menu-item-price">1.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة فتوش</div></div><div class="menu-item-price">1.75 <span>د.أ</span></div></div>
+      </div>
+      <div class="menu-cat-title">أطباق جانبية</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بطاطا مقلية</div></div><div class="menu-item-price">0.75 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صحن رز أبيض</div></div><div class="menu-item-price">1.50 <span>د.أ</span></div></div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: الصواني -->
+    <div class="menu-panel" id="tab-sawani">
+      <div class="menu-cat-title">الصواني البلدية من الفرن</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كفتة بطحينية</div><div class="menu-item-desc">كفتة لحم ضأن مشوية بصلصة الطحينة البلدية الأصيلة</div></div><div class="menu-item-price">6.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كفتة ببندورة</div><div class="menu-item-desc">كفتة لحم ضأن مع البندورة الطازجة والفلفل الحلو</div></div><div class="menu-item-price">6.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صينية زهرة باللحمة المفرومة والطحينة</div><div class="menu-item-desc">زهرة قرنبيط مع اللحم المفروم وصلصة الطحينة المخبوزة</div></div><div class="menu-item-price">6.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فوارغ</div><div class="menu-item-desc">فوارغ دجاج محشوة بالأرز واللحم والمكسرات البلدية</div></div><div class="menu-item-price">7.50 <span>د.أ</span></div></div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: أطباق غماس بلدي -->
+    <div class="menu-panel" id="tab-mshawi">
+      <div class="menu-cat-title">المشاوي — بالكيلو</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كيلو كباب</div><div class="menu-item-desc">كباب لحم ضأن على نار الحطب</div></div><div class="menu-item-price">21.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">نصف كيلو كباب</div></div><div class="menu-item-price">11.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كيلو شيش طاووق</div><div class="menu-item-desc">قطع دجاج متبلة مشوية على الجمر</div></div><div class="menu-item-price">18.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">نصف كيلو شيش طاووق</div></div><div class="menu-item-price">9.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كيلو مشكل</div><div class="menu-item-desc">تشكيلة كباب وشيش طاووق</div></div><div class="menu-item-price">24.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">نصف كيلو مشكل</div></div><div class="menu-item-price">13.00 <span>د.أ</span></div></div>
+      </div>
+      <div class="menu-cat-title">أطباق غماس الخاصة</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حمص باللحمة</div><div class="menu-item-desc">حمص طازج مع اللحم المفروم المطهو بالسمن البلدي</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">قلاية بندورة باللحمة</div><div class="menu-item-desc">قلاية بندورة تقليدية مع لحم الضأن الطازج</div></div><div class="menu-item-price">4.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية معلاق</div><div class="menu-item-desc">معلاق مشوي على الصاج مع الخضار البلدية</div></div><div class="menu-item-price">5.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية لحمة</div><div class="menu-item-desc">لحم ضأن مشوي على الصاج مع البصل والفلفل</div></div><div class="menu-item-price">5.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية دجاج</div><div class="menu-item-desc">دجاج مشوي على الصاج بالبهارات البلدية المميزة</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: الساندويشات -->
+    <div class="menu-panel" id="tab-sandwiches">
+      <div class="menu-cat-title">الساندويشات</div>
+      <p style="color:rgba(255,248,240,.45);font-size:.72rem;margin-bottom:1rem;">✱ حوّل وجبتك مع بطاطا وبيبسي أو شنينة بـ 1.25 د.أ فقط</p>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب دجاج بالجبنة</div></div><div class="menu-item-price">2.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب بالباذنجان</div></div><div class="menu-item-price">2.90 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب لحم</div></div><div class="menu-item-price">2.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">روسية</div><div class="menu-item-desc">سيخين كباب وسيخ لية</div></div><div class="menu-item-price">5.50 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">لف غماس لحم</div></div><div class="menu-item-price">3.75 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">لف غماس دجاج</div></div><div class="menu-item-price">3.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شيش طاووق</div></div><div class="menu-item-price">2.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطية</div><div class="menu-item-desc">سيخين معلاق وسيخ لية</div></div><div class="menu-item-price">5.00 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">معلاق</div></div><div class="menu-item-price">2.25 <span>د.أ</span></div></div>
+        <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">لية</div></div><div class="menu-item-price">2.00 <span>د.أ</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label">ما يقوله ضيوفنا</div>
+      <h2 class="section-title">آراء <span>عملائنا</span></h2>
+      <div class="divider" style="margin:.8rem auto"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="testimonial-text">من أفضل المشاوي اللي ذقتها! وخصوصا الكباب اله نكهة مختلفة تماماً. والأجواء السلطية بتفووز.</p><div class="testimonial-author">ليث عربيات</div></div>
+      <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="testimonial-text">الصواني والكفتة خرافية! طعم بيجنن. وسلطة غماس الخاصة عنجد مميزة ولا توصف.</p><div class="testimonial-author">أم عمر</div></div>
+      <div class="testimonial-card reveal"><div class="stars">★★★★★</div><p class="testimonial-text">الفوارغ عندهم لا توصف، محشوة بشكل مثالي. خدمة ممتازة وناس طيبين. راجعلكم أكيد مع عيلتي.</p><div class="testimonial-author">خالد الحنيفات</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-label" style="color:var(--sand)">تواصل معنا</div>
+        <h2 class="section-title">زورونا <span>اليوم</span></h2>
+        <div class="divider"></div>
+        <p>يسعدنا استقبالكم في مطعم غماس بلدي. للحجز والاستفسار تواصلوا معنا — ضيوفنا دايماً في القلب.</p>
+        <div class="contact-items">
+          <a href="tel:+96264725557" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><div class="contact-item-label">للحجز والاستفسار</div><div class="contact-item-value">+962 6 472 5557</div></div>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><div class="contact-item-label">الموقع</div><div class="contact-item-value">عمّان -شارع المدينة المنوره 
+<br>
+عمّان -شارع مكة - مجمع الداوود
+<br>
+عمّان -طبربور - دوار الدبابة</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div><div class="contact-item-label">أوقات العمل</div><div class="contact-item-value">يومياً | الغداء والعشاء</div></div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/ghmaas.baladi_jordan/" class="social-btn" target="_blank">📸 Instagram</a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.9!2d35.8417059!3d31.9731798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca10017ef6b63%3A0x4f72fcce25e2f104!2z2YXYt9i32Ygg2LrZhdmI2KfYsyDYqNmE2K_ZiQ!5e0!3m2!1sar!2sjo!4v1684240000000!5m2!1sar!2sjo" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tatreez-divider"></div>
+<footer>
+  <div class="footer-logo">غماس بلدي</div>
+  <p class="footer-tagline">من السلط جيناكم — أصالة البادية في كل لقمة</p>
+  <p>© 2026 مطعم غماس بلدي · جميع الحقوق محفوظة ·</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+<script>
+const navbarEl=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbarEl.classList.toggle('scrolled',window.scrollY>60);
+  const bt=document.getElementById('backTop');
+  if(bt)bt.classList.toggle('show',window.scrollY>400);
+});
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+const hamburger=document.getElementById('hamburger');
+const mobileMenuEl=document.getElementById('mobileMenu');
+if(hamburger&&mobileMenuEl){hamburger.addEventListener('click',()=>mobileMenuEl.classList.toggle('open'));}
+window.closeMobile=()=>{if(mobileMenuEl)mobileMenuEl.classList.remove('open');};
+const allTabs=document.querySelectorAll('.tab-btn');
+const allPanels=document.querySelectorAll('.menu-panel');
+function activateTab(tabId){
+  allPanels.forEach(p=>p.classList.remove('active'));
+  const active=document.getElementById('tab-'+tabId);
+  if(active)active.classList.add('active');
+  allTabs.forEach(b=>{b.classList.toggle('active',b.getAttribute('data-tab')===tabId);});
+}
+allTabs.forEach(btn=>{btn.addEventListener('click',()=>{const id=btn.getAttribute('data-tab');if(id)activateTab(id);});});
+const firstTab=document.querySelector('.tab-btn.active');
+if(firstTab)activateTab(firstTab.getAttribute('data-tab'));
+const revealObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+document.querySelectorAll('.feature-card.reveal').forEach((c,i)=>{c.style.transitionDelay=(i*.1)+'s';});
+document.querySelectorAll('.testimonial-card.reveal').forEach((c,i)=>{c.style.transitionDelay=(i*.12)+'s';});
+</script>
+</body>
+</html>
